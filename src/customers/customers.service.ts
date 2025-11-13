@@ -1,5 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { UpsertDTO } from "./dto/upsert.dto";
+import { Repository } from "typeorm";
+
 
 @Injectable()
 export class CustomersService {

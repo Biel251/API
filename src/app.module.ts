@@ -14,8 +14,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       username: 'root',
       password: '',
       database: 'curso',
-      entities: [],
-      synchronize: false,  // importante! false em produção
+      autoLoadEntities: true,
+      synchronize: false, 
       logging: true,
     }),
     ProductsModule, CustomersModule],
