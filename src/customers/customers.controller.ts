@@ -1,4 +1,3 @@
-// customers/customers.controller.ts
 import { Body, Controller, Get, Post, Put, Param, Delete, NotFoundException, ParseIntPipe } from '@nestjs/common';
 import { CustomersService } from './customers.service';
 import { UpsertDTO } from './dto/upsert.dto';
@@ -9,7 +8,7 @@ export class CustomersController {
   constructor(private readonly customersService: CustomersService) {}
 
   @Get()
-  async showAll(): Promise<Customer[]> {
+  async findAll(): Promise<Customer[]> { // renomeado
     return this.customersService.findAll();
   }
 

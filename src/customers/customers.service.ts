@@ -22,14 +22,11 @@ export class CustomersService {
 
   async update(id: number, customer: UpsertDTO): Promise<Customer | null> {
     await this.customersRepository.update(id, customer);
-    const updated = await this.customersRepository.findOne({ where: { id } });
-    return updated || null;
+    return this.customersRepository.findOne({ where: { id } });
   }
 
   async remove(id: number): Promise<boolean> {
-    // forçar o tipo DeleteResult
     const result: DeleteResult = await this.customersRepository.delete(id);
-    // agora TypeScript reconhece result.affected
     return (result.affected ?? 0) > 0;
   }
 }

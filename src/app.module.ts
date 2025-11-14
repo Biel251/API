@@ -1,4 +1,4 @@
-// app.module.ts
+
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CustomersModule } from './customers/customers.module';
@@ -16,7 +16,7 @@ import { AppService } from './app.service';
       password: '',
       database: 'curso',
       autoLoadEntities: true,
-      synchronize: false,
+      synchronize: true,
       logging: true,
     }),
     CustomersModule,
