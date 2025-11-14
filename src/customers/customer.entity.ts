@@ -1,6 +1,7 @@
+// customers/customer.entity.ts
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-@Entity('customers')
+@Entity()
 export class Customer {
   @PrimaryGeneratedColumn()
   id: number;
@@ -8,9 +9,9 @@ export class Customer {
   @Column()
   name: string;
 
-  @Column({ unique: true })
+  @Column()
   email: string;
 
-  @Column()
+  @Column({ nullable: true })
   phone: string;
 }

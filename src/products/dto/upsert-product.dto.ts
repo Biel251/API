@@ -1,13 +1,16 @@
-import { IsNotEmpty, IsNumber, IsString } from "class-validator";
+// src/products/dto/upsert-product.dto.ts
+import { IsNotEmpty, IsOptional, IsString, IsNumber } from 'class-validator';
 
 export class UpsertProductDTO {
-    @IsString()
-    @IsNotEmpty()
-    name: string;
+  @IsNotEmpty()
+  @IsString()
+  name: string;
 
+  @IsOptional()
+  @IsString()
+  description?: string;
 
-     @IsNumber({maxDecimalPlaces: 2})
-     @IsNotEmpty()
-    price: number;
-
+  @IsNotEmpty()
+  @IsNumber()
+  price: number;
 }
